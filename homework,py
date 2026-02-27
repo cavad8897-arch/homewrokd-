@@ -1,0 +1,28 @@
+import colorama
+from colorama import Fore, Back, Style
+
+def introspect_library(obj):
+    print(f"{Fore.CYAN}{Style.BRIGHT}--- Анализ библиотеки colorama ---{Style.RESET_ALL}\n")
+    
+    items = dir(obj)
+    
+    important_stuff = {
+        "Классы цветов": ['Fore', 'Back', 'Style'],
+        "Методы управления": ['init', 'deinit', 'reinit']
+    }
+
+    for category, names in important_stuff.items():
+        print(f"{Fore.YELLOW} Категория: {category}")
+        for name in names:
+            attr = getattr(obj, name)
+            doc = str(attr.__doc__).split('.')[0] if attr.__doc__ else "Нет описания"
+            print(f"  {Fore.GREEN}• {name:<8} {Style.DIM}| Тип: {type(attr).__name__:<10} | {doc}")
+    
+    print(f"\n{Back.MAGENTA}{Fore.WHITE} ПРИМЕР РАБОТЫ {Style.RESET_ALL}")
+    print(f"{Fore.RED}Это красный текст, {Fore.GREEN}это зеленый, {Style.BRIGHT}а это яркий.{Style.RESET_ALL}")
+
+if __name__ == "__main__":
+    colorama.init(autoreset=True)
+    introspect_library(colorama)
+
+#интернет в помощь но я разобрал код 
